@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24593e">
+<title>El almacén de los números</title>
+<style>
+:root{--ink:#253e35;--muted:#587064;--green:#28654b;--green-dark:#19533b;--green-pale:#e0efda;--cream:#fff9ec;--paper:#fffdf7;--orange:#f4ae50;--orange-pale:#fff0d4;--red:#b54a32;--line:#dfe6d8;--shadow:#dce4d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.35}button,input{font:inherit}button{cursor:pointer;min-height:48px;border:0;border-radius:14px;padding:10px 14px;background:#edf2e7;color:var(--ink);font-weight:800;transition:transform .12s,filter .12s,background .12s}button:hover:not(:disabled){filter:brightness(.97)}button:active:not(:disabled){transform:scale(.97)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #9e5a0e;outline-offset:3px}button:disabled{opacity:.42;cursor:default}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+header{background:var(--paper);border-bottom:1px solid var(--line)}.header-content{max-width:1100px;padding:12px 22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:10px;align-items:center;font-weight:850}.brand-mark{width:41px;height:41px;background:var(--green);border-radius:12px;color:white;display:grid;place-items:center;font-size:24px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600}.header-tools{display:flex;gap:7px}.icon-btn{font-size:20px;min-width:48px;min-height:48px;padding:7px;background:#e6efdf;border:1px solid #d3dfca}.main{max-width:1100px;margin:auto;padding:22px 22px 32px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 26px;background:#dfefda;border-radius:25px;border:1px solid #c2dbbb;position:relative;overflow:hidden}.hero h1{margin:0;font-size:clamp(29px,4.5vw,46px);line-height:1.05;letter-spacing:-.05em}.hero p{margin:8px 0 0;font-size:18px;font-weight:650;color:#416451}.store{width:155px;height:107px;flex:none;position:relative}.awning{position:absolute;top:0;width:100%;height:25px;background:repeating-linear-gradient(90deg,#e58d68 0 25px,#fff8e2 25px 50px);border:2px solid #b7764f;border-radius:8px 8px 12px 12px;z-index:2;box-shadow:0 4px 0 #0001}.store-body{position:absolute;inset:18px 9px 0;background:#fff9e6;border:3px solid #b88b60;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 6px 4px}.store-fruits{display:flex;gap:4px;font-size:24px}.store-sign{font-size:11px;letter-spacing:.12em;font-weight:850;border-top:4px solid #b88b60;padding-top:5px;width:100%;text-align:center}
+.settings{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:16px 0;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:17px}.setting-group{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.label{font-weight:800;font-size:15px}.fruit-picker{display:flex;gap:5px;flex-wrap:wrap}.fruit-choice{width:47px;height:47px;min-height:44px;padding:5px;border:2px solid #e0e5d8;background:#fff}.fruit-choice[aria-pressed=true]{border-color:#347748;background:#daeecf;box-shadow:0 0 0 2px #b9d6a7}.art{width:100%;height:100%;max-width:54px;max-height:54px;object-fit:contain;pointer-events:none;user-select:none;display:block;margin:auto}.fruit-choice .art{max-width:36px;max-height:36px}
+.game{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.bin{border:2px solid #d9e3d1;border-radius:22px;background:#fffdf8;min-width:0;padding:14px;box-shadow:0 4px 0 var(--shadow);transition:background .12s,border-color .12s}.bin#basket{border-color:#c2dbb5;background:#f7fcf2}.bin.drag-over{border:2px dashed #218244;background:#d5efc9!important;box-shadow:0 0 0 4px #b9d9a9}.bin-top{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:11px}.bin h2{display:flex;align-items:center;gap:6px;font-size:clamp(18px,2.4vw,24px);margin:0;line-height:1.15}.bin h2 span{font-size:26px}.count{min-width:49px;text-align:center;font-size:30px;line-height:1.1;font-weight:900;background:#f5e9d5;color:#704922;padding:6px;border-radius:11px}.basket-count{color:#24583a;background:#dcefd0}.frames{display:grid;gap:8px}.ten-frame{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:5px;border-radius:11px;background:#ead8bb;border:1px solid #d6c29e}.basket-frame{background:#e1e9d9;border-color:#cddac4}.slot{aspect-ratio:1.12;background:#fffbeb;border:1px solid #e3d7bc;border-radius:8px;min-width:0;display:grid;place-items:center}.basket-frame .slot{background:#fff;border-color:#d2ddcb}.slot.has-fruit{border:0}.product{width:100%;height:100%;min-height:0;padding:3px;background:#fff9e9;border:1px solid #e5d6b6;border-radius:8px;touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:opacity .1s,transform .1s}.basket-frame .product{background:#d9eccd;border-color:#bcd6b1}.product:hover:not(:disabled){background:#fff0c9;transform:scale(.96)}.basket-frame .product:hover:not(:disabled){background:#c5e4b6}.product:active{cursor:grabbing}.product.drag-origin{opacity:.35}.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);width:64px;height:64px;background:#fff8e5;border:2px solid #d6c9a9;border-radius:16px;box-shadow:0 4px 13px #122a;display:grid;place-items:center}.ghost .art{width:90%;height:90%}
+.transfer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.transfer button{min-height:61px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px}.transfer .add{background:var(--green);color:white;box-shadow:0 4px 0 #194b35}.transfer .subtract{background:#f4b455;color:#573914;box-shadow:0 4px 0 #d09a44}.transfer .unit{font-weight:900;font-size:29px}
+.equation-card{background:#fffdf9;border:1px solid var(--line);padding:13px 15px 15px;border-radius:19px;box-shadow:0 4px 0 var(--shadow);display:grid;gap:8px}.eq-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.equation{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(34px,5.2vw,54px);font-weight:900;letter-spacing:-.035em;flex:1;font-variant-numeric:tabular-nums;color:var(--green-dark);white-space:nowrap}.equation .change{color:#a45c0a}.equation .total{display:inline-grid;place-items:center;background:#e1efd8;padding:2px 12px;border-radius:12px;min-width:67px}.equation .op{font-weight:750;color:#687568}.equation .op.subtract{color:#a45c0a}.eq-tools{display:flex;gap:6px}.eq-tools button{font-size:20px;min-width:45px;padding:7px}.challenge-toggle{background:#fff0d2;border:1px solid #ebca92;color:#774b15;min-height:46px}.status{color:#526c5b;text-align:center;min-height:19px;font-size:13px;font-weight:700}.challenge{border-top:1px solid var(--line);padding-top:12px}.challenge-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.challenge-heading h3{margin:0;font-size:21px}.challenge-heading button{font-size:18px;min-width:43px;padding:5px}.num-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}.num-grid button{min-width:0;padding:8px 2px;min-height:43px;font-size:22px;background:#e9f2e4;border:1px solid #d4e2cd}.num-grid button.selected{background:#28654b;color:white;border-color:#28654b}.quiz-feedback{min-height:0;font-size:19px;font-weight:850;text-align:center;padding:10px;border-radius:12px;margin-top:10px}.quiz-feedback.good{background:#dcedd5;color:#225b39}.quiz-feedback.retry{background:#fff0d5;color:#7a4f1d}.quiz-feedback:empty{display:none}.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:21px;flex-wrap:wrap;color:var(--muted);font-size:13px}.guide{margin-top:12px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:11px 13px;font-size:14px;color:var(--muted)}.guide summary{font-weight:800;cursor:pointer}.guide p{margin:10px 0 0}.guide a{color:var(--green)}
+@media(max-width:700px){.main{padding:12px 10px 25px}.header-content{padding:9px 12px}.brand{font-size:14px}.hero{padding:17px 16px}.hero p{font-size:16px}.store{width:105px;height:83px}.awning{height:19px}.store-fruits{font-size:18px}.store-sign{font-size:9px}.settings{padding:9px 10px;gap:10px;margin:12px 0}.setting-group{gap:6px}.fruit-choice{width:43px;height:43px;min-height:43px}.game{gap:7px}.bin{padding:8px;border-radius:16px}.bin-top{gap:3px;margin-bottom:7px}.bin h2{font-size:18px}.bin h2 span{font-size:19px}.count{font-size:23px;min-width:34px;padding:5px}.frames{gap:6px}.ten-frame{gap:3px;padding:3px;border-radius:7px}.slot{border-radius:5px;aspect-ratio:1}.product{border-radius:5px;padding:1px}.transfer{gap:7px;margin:12px 0}.transfer button{font-size:20px;min-height:53px;padding:8px;gap:4px}.transfer .unit{font-size:24px}.eq-top{flex-wrap:wrap}.equation{font-size:39px;gap:7px;min-width:100%}.eq-tools{margin-left:auto}.equation-card{padding:10px}.num-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.num-grid button{font-size:19px;min-height:42px}}
+@media(max-width:370px){.store{display:none}.brand small{display:none}.hero h1{font-size:32px}.bin h2{font-size:15px}.equation{font-size:32px}.num-grid{gap:3px}.num-grid button{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+ 
+.bin-total{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;padding:8px;border-radius:13px;background:#f5ead6;border:1px solid #e8d9bd}.bin#basket .bin-total{background:#e8f3e0;border-color:#cbdfbc}.bin-total-label{font-size:17px;font-weight:750;color:#77532d}.bin#basket .bin-total-label{color:#365d40}.bin-total .count{font-size:36px;min-width:65px;padding:4px 10px}
+@media(max-width:700px){.bin-total{padding:5px;margin-top:7px;gap:7px}.bin-total-label{font-size:14px}.bin-total .count{font-size:28px;min-width:43px;padding:4px 6px}}
+
+/* Four activities, one consistent visual language. */
+.stage-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 18px}.stage-nav button{display:flex;align-items:center;justify-content:center;gap:7px;background:#fffdf7;border:1px solid var(--line);min-height:56px;color:#536b5b}.stage-nav button[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}.stage-nav .step-icon{font-size:23px}.stage-nav .step-text{font-size:15px}
+.welcome{max-width:720px;margin:15px auto 30px;text-align:center;background:var(--paper);border:2px solid #c2dbbb;border-radius:30px;padding:35px 24px;box-shadow:0 6px 0 var(--shadow)}.welcome .store{width:246px;height:172px;margin:0 auto 24px}.welcome .store .awning{height:38px;background:repeating-linear-gradient(90deg,#e58d68 0 40px,#fff8e2 40px 80px)}.welcome .store-body{inset:29px 14px 0;padding:17px 8px 6px}.welcome .store-fruits{font-size:38px;gap:12px}.welcome .store-sign{font-size:15px;padding-top:10px}.welcome h1{font-size:clamp(35px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px}.welcome p{margin:0 0 22px;font-size:22px;font-weight:700;color:var(--green)}.name-form{max-width:370px;margin:auto;display:grid;gap:12px;text-align:left}.name-form label{font-size:18px;font-weight:800}.name-form input{width:100%;min-height:60px;font-size:24px;border:2px solid #b3cbb0;border-radius:14px;background:white;padding:10px 15px;color:var(--ink)}.primary{background:var(--green);color:white;box-shadow:0 4px 0 var(--green-dark);font-size:20px;min-height:56px}.secondary{background:#f4e4c9;color:#684822;font-size:18px}.stage-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:16px 19px;background:#dfefda;border:1px solid #c2dbbb;border-radius:20px}.stage-title h1{font-size:clamp(25px,4vw,37px);letter-spacing:-.035em;line-height:1.1;margin:0}.stage-title p{margin:5px 0 0;font-weight:700;color:#416451}.stage-title .big-icon{font-size:44px;flex:none}.activity-top{display:grid;gap:10px;margin-bottom:13px}.task-card,.base-card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:14px 17px}.task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.task-expression{font-size:clamp(36px,6vw,58px);font-weight:900;letter-spacing:-.035em;color:var(--green-dark);white-space:nowrap}.task-row button{background:#e9f2e4;font-size:18px}.mini-label{font-weight:800;color:var(--muted);margin:0 0 4px}.base-card h2{font-size:20px;margin:0}.base-grid{grid-template-columns:repeat(11,minmax(0,1fr));margin:8px 0 13px}.base-grid button{font-size:21px;min-height:45px}.op-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.op-pick button{font-size:23px;min-height:48px;border:2px solid #d4e2cd}.op-pick button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}.answer-card{margin-top:14px}.answer-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}.answer-row h2{font-size:19px;margin:0}.answer-row .primary{font-size:19px}.stage-bottom{display:flex;gap:10px;justify-content:space-between;margin-top:22px;align-items:center}.stage-bottom button{min-height:54px;flex:1;max-width:250px}.stage-bottom .primary{margin-left:auto}.feedback-strip{min-height:22px;margin:8px 0 0;text-align:center;font-weight:750;font-size:16px;color:var(--muted)}.product{min-height:0}.guide{margin-bottom:12px}.finish{display:flex;justify-content:center;gap:8px;margin-top:10px}.finish button{font-size:18px}.name-note{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+@media(max-width:700px){.stage-nav{gap:4px;margin-bottom:12px}.stage-nav button{flex-direction:column;gap:0;padding:6px 2px;min-height:54px}.stage-nav .step-icon{font-size:21px}.stage-nav .step-text{font-size:11px}.stage-title{padding:12px 13px;margin-bottom:9px}.stage-title .big-icon{font-size:34px}.stage-title p{font-size:14px}.welcome{padding:24px 16px}.welcome .store{width:195px;height:142px}.welcome .store-fruits{font-size:30px}.base-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.task-card,.base-card{padding:10px}.answer-row .primary{min-height:48px}.stage-bottom button{font-size:16px}.name-form input{font-size:22px}.brand-mark{width:36px;height:36px}}
+
+
+/* Representación pictórica de problemas y material de creación. */
+.picture-problem{margin-top:16px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:18px 8px;background:#f7f9ef;border:1px solid #dbe5d4;border-radius:15px}
+.picture-group{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:290px;min-width:0;flex:1 1 170px;padding:8px;border-radius:12px;background:#fffcf4;border:1px solid #e0e3d5}
+.picture-group .picture-fruit{position:relative;aspect-ratio:1;display:grid;place-items:center;min-width:0}
+.picture-fruit .art{max-width:48px;max-height:48px}.picture-fruit.crossed .art{opacity:.35}.picture-fruit.crossed:after{content:"";position:absolute;inset:12% 8%;background:linear-gradient(135deg,transparent 46%,#b54a32 47% 53%,transparent 54%);pointer-events:none}
+.picture-sign{font-size:40px;font-weight:900;color:var(--green-dark);line-height:1}
+.picture-zero{font-size:32px;grid-column:1/-1;text-align:center;color:var(--muted);font-weight:850;padding:5px}
+.reserve{padding:9px 12px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:12px;border:2px dashed #c8dcb9;background:#f0f7e9;border-radius:15px;font-weight:800}
+.reserve .product{width:53px;height:53px;min-width:53px}.reserve .count{background:#dfefda;color:#24583a;min-width:36px;font-size:23px}.reserve.drag-over{background:#d5efc9;border-color:#218244}
+.product.fixed{cursor:default;background:#fff9e9;pointer-events:none}.product.fixed:hover{transform:none}
+@media(max-width:700px){.picture-problem{gap:7px;padding:10px 5px}.picture-group{flex-basis:120px;gap:3px;padding:5px}.picture-sign{font-size:29px}.picture-fruit .art{max-width:39px;max-height:39px}.reserve{gap:8px;font-size:14px}}
+</style></head><body>
+<header><div class="header-content"><div class="brand"><span class="brand-mark" aria-hidden="true">🛒</span><div>El almacén de los números<small>1° básico · 0 a 20</small></div></div><div class="header-tools"><button id="listen" class="icon-btn" aria-label="Escuchar instrucciones" title="Escuchar" type="button">🔊</button><button id="undo" class="icon-btn" aria-label="Deshacer" title="Deshacer" type="button" hidden>↶</button><button id="reset" class="icon-btn" aria-label="Reiniciar actividad" title="Reiniciar actividad" type="button" hidden>⟲</button></div></div></header>
+<main class="main">
+<nav class="stage-nav" aria-label="Actividades">
+<button type="button" data-stage="0" aria-current="step"><span class="step-icon">🏪</span><span class="step-text">Inicio</span></button>
+<button type="button" data-stage="1" disabled><span class="step-icon">🧺</span><span class="step-text">Explorar</span></button>
+<button type="button" data-stage="2" disabled><span class="step-icon">➕</span><span class="step-text">Resolver</span></button>
+<button type="button" data-stage="3" disabled><span class="step-icon">🔢</span><span class="step-text">Crear</span></button>
+</nav>
+<section id="welcome" class="welcome">
+<div class="store" aria-hidden="true"><div class="awning"></div><div class="store-body"><div class="store-fruits">🍎 🍊 🍐</div><div class="store-sign">ALMACÉN</div></div></div>
+<h1>El almacén de los números</h1><p>¡Te damos la bienvenida!</p>
+<div class="name-form" id="nameForm"><label for="studentName">¿Cómo te llamas?</label><input id="studentName" type="text" placeholder="Tu nombre" maxlength="35" autocomplete="off"><button class="primary" id="enterStore" type="button">¡Entrar! →</button><div class="name-note">Tu nombre es opcional. No se guarda ni se envía.</div></div>
+</section>
+<section id="activities" hidden>
+<div class="stage-title"><div><h1 id="stageHeading" tabindex="-1"></h1><p id="stagePrompt"></p></div><span class="big-icon" id="stageIcon" aria-hidden="true"></span></div>
+<section id="productSettings" class="settings" aria-label="Elegir productos"><div class="setting-group"><span class="label">Elige un producto</span><div id="fruitPicker" class="fruit-picker" aria-label="Cambiar todos los productos"></div></div></section>
+<div class="activity-top">
+<section class="task-card" id="taskCard" hidden><div class="task-row"><div><p class="mini-label">Resuelve</p><div id="taskExpression" class="task-expression"></div></div><button id="newTask" type="button">↻ Otro</button></div><div id="pictureProblem" class="picture-problem" aria-label="Representación con dibujos"></div></section>
+<section class="base-card" id="baseCard" hidden><h2>1. Elige tu número inicial</h2><div class="num-grid base-grid" id="baseGrid" aria-label="Número inicial del cero al veinte"></div><h2>2. Elige + o −</h2><div class="op-pick"><button id="pickAdd" type="button" aria-pressed="true">+ Sumar</button><button id="pickSub" type="button" aria-pressed="false">− Restar</button></div></section>
+</div>
+<div id="reserve" class="reserve" hidden aria-label="Productos extra"><span>Más productos</span><button id="reserveFruit" class="product" type="button" aria-label="Agregar un producto extra"></button><span id="reserveCount" class="count">20</span></div><section id="gameBoard" class="game" aria-label="Almacén interactivo">
+<div id="shelf" class="bin" aria-label="Estante"><div class="bin-top"><h2><span aria-hidden="true">🪵</span> Estante</h2></div><div class="frames" id="shelfFrames"></div><div class="bin-total"><span class="bin-total-label" id="shelfLabel">Quedan</span><span class="count" id="shelfCount" aria-live="polite">20</span></div></div>
+<div id="basket" class="bin" aria-label="Canasta"><div class="bin-top"><h2><span aria-hidden="true">🧺</span> Canasta</h2></div><div class="frames" id="basketFrames"></div><div class="bin-total"><span class="bin-total-label" id="basketLabel">Hay</span><span class="count basket-count" id="basketCount" aria-live="polite">0</span></div></div>
+</section>
+<div id="transferControls" class="transfer"><button type="button" id="addOne" class="add"><span class="unit">+1</span> <span id="addLabel">Agregar</span></button><button type="button" id="removeOne" class="subtract"><span class="unit">−1</span> <span id="removeLabel">Devolver</span></button></div>
+<section id="equationCard" class="equation-card" hidden aria-label="Operación matemática"><div id="equationLabel" class="mini-label" style="text-align:center;margin:0">En total</div><div class="equation" id="equation" aria-live="polite"><span id="base">0</span><span class="op" id="operator">+</span><span class="change" id="difference">0</span><span>=</span><span class="total" id="total">0</span></div></section>
+<section id="answerCard" class="equation-card answer-card" hidden><div class="answer-row"><h2 id="answerTitle">¿Cuánto crees que da?</h2><button class="primary" id="checkAnswer" type="button">✓ Comprobar</button></div><div id="numGrid" class="num-grid" aria-label="Elige tu respuesta"></div><div id="quizFeedback" class="quiz-feedback" role="status" aria-live="polite"></div><button id="explain" class="secondary" type="button" hidden>💬 ¿Cómo lo hiciste?</button></section>
+<div id="status" class="feedback-strip" role="status" aria-live="polite"></div>
+<div class="stage-bottom"><button type="button" class="secondary" id="backStage">← Volver</button><button type="button" class="primary" id="nextStage">Siguiente →</button></div>
+</section>
+<footer class="footer"><span>El almacén de los números · Antonia Quiroga Cifuentes</span><span>0–20</span></footer>
+<details class="guide"><summary>Para la profesora</summary><p>Secuencia para primero básico (MA01 OA 09): 1. Bienvenida personalizada (nombre de pila, solo en memoria durante la sesión). 2. Exploración libre con productos, marcos de diez y contadores sincronizados. 3. Resolución de adiciones y sustracciones con números y representaciones pictóricas; en la sustracción, los productos tachados representan lo que se quita. La pregunta oral invita a justificar la estrategia. 4. Creación de operaciones: el número inicial aparece en el estante. Al sumar, se agregan productos extra a la canasta y se juntan ambas cantidades; al restar, se retiran productos del estante hacia la canasta y se cuentan los que quedan. Los estudiantes pueden volver a cualquier actividad; el error admite reintentos, sin cronómetro ni penalizaciones.</p><p>El sonido de voz depende de las voces disponibles en el dispositivo. No se transmiten ni se almacenan datos del estudiante. Ilustraciones: Noto Emoji (Google), licencia SIL OFL 1.1.</p></details>
+</main><script>
+'use strict';
+const FRUIT_IMAGES={"🍎":"data:image/png;base64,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","🍊":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAACACAMAAADnN9ENAAAAn1BMVEVHcExgbSZibyljbyljbylcaiNcaiNcaiNhbihcaiNibylpdC11fjl2fjp2fjr/jgD/jgD/jgD/jgD/jgD/jgD/jgD/jgDdiAr/jgD/jgD/jgCnexT/jgDEhBGDchr/jgDzjAOrhCP/jgCXgiz/jgD/lwr/syz/x0P/z07/igH/hAP/oBX/4mX/rST/YQ//eQf/uzb/21z/bgv/jgD/aA3kSfgjAAAANHRSTlMAJkF3uNf/75gQXP/p/xAQQGCAn7/f///vMM//j///cP//IP+v//////////////////9QkvVHNQAABKpJREFUeAHs0gFqwzAMheFnW1Jkxdn9jzsDE6GMtBrIKbB+F/CPnvHxb5U64a1qIxa3kbbacT/TTX7jVnCn3liusOE25sd4b0pheYU60hVrStqC53CcXNLVXyX8UAkhZCqeMdW/dOz7QKYqJ4127PsxGTL1TcQxJgtFTAO5TE4+1dMIV7GupAB0XXE8IKRTcRX26hRufCFd5zOEQxU+zLJxmoUqJsISm4fwxb9IHSbwSzhSMY2CNUxcIGMyrBLLcA3LkDw4nlKso6FjrO9A+27PvvYdtGEwgLt710xhyN6BcCCQvP+rdfh0qA5HgCOcrv9lrr6fLGRBUDVc55CeH4RRFMOvElQO2re8GYJIAZYMjPE940BNgwwwHGTWk+PzH9lSzGN4tFh++W6WkOXgOha5iqHD+j2Gtkw2H08PpnJsQwA6h7bujvI9fwzT7Mu/WAKsFzsjxibxpeAgQ/iQLgiS6DIli83u3Wahf1EBQ5SVgo99aZhBJ4YoaQbAEERHeaocQFuSQQyxJyzJPfRYGEEWQAolx7Ecjqfz+Xw6ALL+znxqkLzIWYqSKkAup/I3b8Z4RxJAiqqqajCN7xRf4Rjn8k8XQNYzNFkBq36Vg2kvR+YA5FpiJ2O6LmbLX8yM/ih0kAIeZNI2x0GXAwFCfxCIUzFYio+lKW2C5OhoDCq16dO30nSGQVrUrAYlxSAyo3Lgx4ZU1yiHVZ/syRwNMIhGzvVLaV8Q2nxUox6a8sEVeNxEH9Qg53JcpxJys2OUHH4w144cB6BRU+WeA7IXJKmoBmkuYKfSasA8QUF7YcOXo660FrBYELboYPhyQN1VEfDJghBPzAU4guRFYZaELMiJaYCgIHfdtqhr/SEFKU1H6EdePG3+x13Y9pREEh1ygqcURYG2g6rnwVnhDrEfIJQaB4FQdIs/vOwahhyoInd6vKZouDM0KrEv1fSNM8etyn3TdS/3Yc/JHM2bjhN+3VHjhsgFJpPSmzvzwRBW5DS7MO+GhJBukckORl80WEaP1ak6tX5Yj0A88Mwpwl+QomMr2VI7Ig5yAj73SuvZ04LuIAfWgmg92/y+M8gVJg4SCFPUFaQ58Adphwc5sXcqDlIPD3KcaKa2j283dJAD4wjB8lYvjMODwJV1KyPRQeDalM0R4NVBMPdB5n+XIMHfJcgNXsIjdvgXBxHwEpL4ZuUUsbM6FRFbvFMh/V6D8e/M2Ip+0+OV1/rrCP2C5WK2tmgNMSjRxQMS55c89LHV3dnciSC+EO7OpnqXQ4ct/VGR1x0XhH7hnHYnKXAO4mSw21RTJB/7l1oMLs2pv1kdUlvybyN3AkHwwJlYkPZOdzOCVK8/GKdLdCZ6hU6fGILMLLeOtm2L8Q1C2CoYryCuNnq2E1Jl86+DVltsqqzTpCWC9OdgHPXVbwreHMTp0BVpOXPQSeiPyrnF/xHMT3FRt3UBvdRN0BytsFkqbHgx8JpLYUeyFiX2hD0vAi6BFE+5xcAh3Iqn+Rk8K/IECy90Ww2CXNmWJV5JwWtrkSWep2IK8jYfHkbtV1sxIekF+940WbhKhROptwrCKFJmgCgKAi8Vr5F6v0rF//6lfgZ1J6mlkdUkwQAAAABJRU5ErkJggg==","🍐":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAACACAMAAADnN9ENAAAAclBMVEVHcEyGXFGGXFGGXFGGXFGGXFGGXFGGXFG30Ri30Ri20Bm30Bi30Ri30Ri30Ri30RituCS30RiXhT230RilpS2Pcka30Ri81CK30Ri30Ri30Ri30RjC2jHZ7GPk9X3g83XO40rB1Dfg25Hk3J/N11fY2Xl0tG8+AAAAHHRSTlMAKEl9v6r/6xBQn8CFYCD//8//MP//7//fQK9wMQSnEQAAA6JJREFUeAHszgUBgAAMAMH5+ifGybBHLsHJ77XUPCLcphtZpxh+dDEiUZBIUiJet5RRVjeXUUqJSFMiSYk4JaKUiDQlkpSIUyJaJ5NpTYkkJeKMyEq8eWi3CUNhmLPFEL8JLWJjIfP+r9h45JKh6NiVxP3a7PWduzSciDS7i+SFLPk0ygzAXeQEoJJMHgWuvJEIUNUcWalw4w+JXJFsHjiRCI9Jjg/+fhFpao76oNy8gcgP9aixo06nE7AjGRJjpT3Qo4OL9DiRFi567oAQJXOFEANDy1ipDhLJQLDmRjS4MY6KNzcSV9Q0z8vIlxsq1fP8zoJfEEl8StxY5isKduRhy9043xhhJz9sqp7dIiiPmqrTXYSrb2iIqPkO3xIsQJlxiqCLLDJ8EZn4luCWmpdEWMpVgpr3yhnf0Hv1ZkcEZPpFZDXmgg/qqAGhnrF178UYsx0y1NqvPbPAJYIh9mFGLbO9VtVqjAbRxKrXsqGA/DbgtTpiN5DvAaHMuMlizjIKCPWMAxnxDKEWS2YOnPR1A5oh9lK10tSxrkPG2ZEZC62I47EnZsFzVEFNelBi3AGJ3DoZqGMoIArfUFrjhr58/VgRvHGpQKwL72rMejXYjDGXKE0syWNxBGQzdwF9fbnGaB1qXDU5AnIX2R4iJkLriHYvVEdAcHmIqJUistMHahgqVMdQVdujRvRmNu2e9f6F6hyqWjsmbBlo6Yda3AEhIh1Cc1tiJriJcNeYWhLjOGjGW3QsHeMOiF4tleo/YKUlMc4KUfdpZqURgQOygLAPE6NhRQaukPNTIhstOEQbdJa5S1Xfx+vDSAfaNwp8sDzdu5dtuyhaAgPtTKQ7M05IRGnlnZve3TNO9J6i1ftc3lhF8BxKa9DmxK9vajw/zdxd5DnTUouIo0TcXeSz8hVWkRGvhmT1rdbMJrLAC58dwNdinVhFxplQrCJY9lJlFaEDzaSYRTBe63U5K/CJEOMIbyp/EX/8B1pAMn4R/7UmKJ3n6uuP30MnCE3rcdyMUav81Zp63jX74/tAfcOcGSJjzgzRcfcMUSEg0v9aIgiN/0UNY0AIGaFCmKdrF+p605Mi3IWvF5WI/+tvhz2yJyrujtlN2D3IhN2DTNg9/Cu2kUlQZIPXifJHDGWP/6AQSXi6Fi/Sdkkc5EsqzZDEo3s6Qe0gkqiI4Zle7tPkAITMXDJNJkVyGKIrsrz94ZAXsk44EF3XyeLK8P5aEpF/GwWjAACjnpYb7tQz9wAAAABJRU5ErkJggg==","🥕":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIgAAACACAMAAADnN9ENAAAAq1BMVEVHcExZjidwmSFwmSFwmSFwmSFwmSFwmSFwmSFwmSFwmSEvfDEyfjAvfDFjkyRUjCgvfDEvfDEvfDFFhisvfDExfDEvfDH/jQLydSb/jAP/jQL/jQL/jQL3fRz/jQL/jQLtby7/kAb/mhP/oBzLiQ5XfCv7hBH/pyX/lg6khhf+igZ9gh/tbDHtbDH0eB/vbyz3fhjFciz6gxHycybtbDHtbDHtbDHtbDHtbDHKoBI/AAAAOXRSTlMAIGGlv4Y2z//nEBA9hf//n/+7/9jvXUUgm9P/YxC774D//////zD///////9C////////atiW77ztvLGKAAAEBElEQVR4AezWB4rAMAxEUbnL6S6b+990e6/KwsQB/E7w8SgQ+r+u67quU9rYe8Z5akkHfhXdQI34yB9ER004/iKeN5By9p7Ragj8jajpFIPhv+hTOgL/Kar2HU8swTkW8QSmWMYRmGER/DaRhQhr5IuETFcJmReWieiQ9SLHuqWLfL45FRbR6GlSEo4TjcaGiEuwvwNTOlLCZiCUmu4VeQl0m3sLc+OjHW9SOjJPgI2zpyel9ZPQlg69SSB4CcuM8JKl/U/jdmSbiYCy/FwXaMguP5KCDxFtsyZCT3NP0lHxD/LjkyzrXftlsKUmE0ThnrWqOkZFSyLKHyX8JRBaNe//ZFEkuQ1D64ZqNn6b2cw5fqe4twpGw8ff2/+M5T2sDZ5ODObSHnaToekxk/UAoxcDGQgvMzAdPhlIy1Fd3FAPemVfTEZ2j3F7h8ZbrqhgtfaV6n+bNIGpDKdGPMb99mbxncAmGEysTKejG9D4nLe4Uf1CY7sLd1u68d+PyVPEsrFf3TXCw527SYPHt8FgNgEyZVlsiGh3eLAjouafQ3xNPlRrrDGOUqQ+kVm/VmgwlvI4RET0s/ZYPrBa6oofrXpEh3+E94zEE5PPnn3JzQU9itpYhz+fmfMQ89hRyf/WEPT+tWc27kl5bIlgYr+p/cHgczyY91rsLTzwWComP9hX8uw3pkdEVX4WHnx047E1HkvCaUYmv34xc6Ck8e97PYRHzjcSMtAsLAKPyIhHxnWT1InIkm6E5hbjmknMwiLwoNCsS1I1KUd0UqKsqWBr1jbWXJCZERFuzYL+EkWlBkxSKsi5wJcubh3DxBzIWbwwecpp3GiizcRclCDfy0rABGRJFiOpzJ5kYZAATRYSxkAEC4OtkT/3uHryhUnRkIaklJykC4N2xg0eKZdcZAsT7SKMP6c6OTxkCxOWr4SxbppInLALj+Xf8/Koqta5NR4cyBamPHPUTJayaE7hEdXfki2P5boXvjAhXk+fpJR/+7IepUj0YhwciF86iuBhHcd5L+9xXyLbF+O4+EqSFYGn4zhKv6KCDscBj1hzmlt3B8YhefnxZq7j2irFOFx5kObSBGJiZbFffhz/7EtIr4Fy54Hjr+sh/e25+daumyTVkF5PyqEH2qqTmHLNLi4LWL5cHdej6swjS910FqztC93BCgML+7eCk5CiuHnKSVzRyNjVUwH+huqflXnqdHWguNVPl1g7DgcKUwwgQWUdhgMeOLZf7wrC4aq4upxIbrn24uyxQtO4+g7mKYd4m0plU9dVQWEs301H5ZZlpxpgDQ3tXgN43WqAJSLahQY4J3meJdyVBmCAvdEFZ1icT77qjuO1tLjsVbd4pyAIjq3P4s2bN2/evPkDrOWGJjNtEE4AAAAASUVORK5CYII=","🍌":"data:image/png;base64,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"};
+const PRODUCTS=[{icon:'🍎',name:'manzana'},{icon:'🍊',name:'naranja'},{icon:'🍐',name:'pera'},{icon:'🥕',name:'zanahoria'},{icon:'🍌',name:'plátano'}];
+
+const $=id=>document.getElementById(id),MAX=20;
+let stage=0,student='',selectedFruit=0,drag=null,lastDrag=0,challengeIndex=0;
+const challenges=[[3,'add',4],[9,'sub',3],[8,'add',5],[14,'sub',6],[0,'add',7],[20,'sub',9],[12,'add',8],[5,'sub',5],[10,'add',2],[15,'sub',4],[6,'add',6],[18,'sub',8]];
+const makeState=(n=0,op='add')=>({basket:Array.from({length:n},(_,i)=>i),stock:Array.from({length:MAX-n},(_,i)=>n+i),base:n,op,answer:null,solved:false,history:[]});
+const makeCreation=(n=0,op='add')=>({stock:Array.from({length:n},(_,i)=>i),basket:[],reserve:Array.from({length:MAX-n},(_,i)=>n+i),base:n,op,answer:null,solved:false,history:[]});
+const states={1:makeState(),2:makeState(challenges[0][0],challenges[0][1]),3:makeCreation()};
+const state=()=>states[stage];
+const task=()=>challenges[challengeIndex%challenges.length];
+function art(type){const img=document.createElement('img');img.src=FRUIT_IMAGES[PRODUCTS[type].icon];img.className='art';img.alt='';img.draggable=false;img.setAttribute('aria-hidden','true');return img}
+function speak(t){if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-CL';u.rate=.80;const vs=window.speechSynthesis.getVoices();const v=vs.find(v=>v.lang==='es-CL')||vs.find(v=>v.lang.startsWith('es'));if(v)u.voice=v;window.speechSynthesis.speak(u)}catch(_){}}
+function status(t){$('status').textContent=t}
+function feedback(t='',kind=''){$('quizFeedback').textContent=t;$('quizFeedback').className='quiz-feedback '+kind}
+function clearFeedback(){feedback();$('explain').hidden=true}
+function remember(){const s=state();s.history.push({basket:[...s.basket],stock:[...s.stock],reserve:s.reserve?[...s.reserve]:[],base:s.base,op:s.op,answer:s.answer,solved:s.solved});if(s.history.length>100)s.history.shift()}
+function allowed(from){
+ const s=state();if(!s||stage===2)return false;
+ if(stage===3&&s.op==='add')return from==='reserve'?s.reserve.length>0:from==='basket'?s.basket.length>0:false;
+ if(from==='shelf')return s.stock.length>0;if(from==='basket')return s.basket.length>0;return false;
+}
+function destination(from){return from==='basket'?(stage===3&&state().op==='add'?'reserve':'shelf'):'basket'}
+function move(id,from,keyboard=false){if(!allowed(from))return false;const s=state(),dest=destination(from),source=from==='shelf'?s.stock:from==='reserve'?s.reserve:s.basket,target=dest==='shelf'?s.stock:dest==='reserve'?s.reserve:s.basket;let i=source.indexOf(id);if(i<0)return false;remember();target.push(source.splice(i,1)[0]);s.solved=false;clearFeedback();render();const add=stage===3&&s.op==='sub'?from==='basket':from!=='basket';status((add?'+ 1 ':'− 1 ')+PRODUCTS[selectedFruit].icon);if(keyboard){const btn=$(dest==='reserve'?'reserveFruit':'product-'+id);if(btn)btn.focus({preventScroll:true})}return true}
+function undo(){const s=state();if(!s||!s.history.length)return;Object.assign(s,s.history.pop());clearFeedback();render();status('↶ Deshecho')}
+function refill(n,op){const s=state(),h=s.history;Object.assign(s,stage===3?makeCreation(n,op):makeState(n,op));s.history=h}
+function reset(){if(!stage)return;remember();if(stage===1)refill(0,'add');else if(stage===2)refill(task()[0],task()[1]);else refill(state().base,state().op);clearFeedback();render();status('¡Vamos otra vez!')}
+function newTask(){challengeIndex++;states[2]=makeState(task()[0],task()[1]);clearFeedback();render();status('')}
+function setBase(n){if(stage!==3)return;remember();refill(n,state().op);clearFeedback();render();status('Ahora hay '+n+' en el estante.')}
+function setOp(op){if(stage!==3||state().op===op)return;remember();refill(state().base,op);clearFeedback();render();status(op==='add'?'Vamos a sumar.':'Vamos a restar.')}
+function chooseAnswer(n){if(stage!==2)return;const s=state();s.answer=n;s.solved=false;clearFeedback();renderAnswer();status('')}
+function check(){const s=state(),[a,op,b]=task(),target=op==='add'?a+b:a-b;if(s.answer===null){feedback('👆 Elige un número.','retry');speak('Elige un número.');return}if(s.answer!==target){feedback('💛 ¡Puedes volver a intentar!','retry');speak('Puedes volver a intentar.');return}s.solved=true;renderAnswer();feedback('✅ ¡Muy bien, '+student+'!','good');$('explain').hidden=false;status('');speak('Muy bien, '+student+'. ¿Cómo lo hiciste?')}
+function renderPictures(){
+ const [a,op,b]=task(),container=$('pictureProblem');container.replaceChildren();
+ function group(n,cross=0){const el=document.createElement('div');el.className='picture-group';el.setAttribute('role','img');el.setAttribute('aria-label',n+' productos'+(cross?', '+cross+' tachados':''));if(!n){const z=document.createElement('span');z.className='picture-zero';z.textContent='0';el.append(z)}for(let i=0;i<n;i++){const cell=document.createElement('div');cell.className='picture-fruit'+(cross&&i>=n-cross?' crossed':'');cell.append(art(selectedFruit));el.append(cell)}return el}
+ if(op==='add'){container.append(group(a));const symbol=document.createElement('span');symbol.className='picture-sign';symbol.textContent='+';container.append(symbol,group(b))}else container.append(group(a,b));
+}
+function renderAnswer(){if(stage!==2)return;let s=state();document.querySelectorAll('#numGrid button').forEach(el=>{const on=+el.dataset.number===s.answer;el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on))});$('taskExpression').textContent=task()[0]+' '+(task()[1]==='add'?'+':'−')+' '+task()[2]+' = '+(s.solved?s.answer:'?');if(s.solved){feedback('✅ ¡Muy bien, '+student+'!','good');$('explain').hidden=false}}
+function makeFrames(container,products,from){container.replaceChildren();for(let f=0;f<2;f++){const frame=document.createElement('div');frame.className='ten-frame'+(from==='basket'?' basket-frame':'');frame.setAttribute('role','group');frame.setAttribute('aria-label','Marco '+(f+1)+' de diez');for(let j=0;j<10;j++){const slot=document.createElement('div');slot.className='slot';const id=products[f*10+j];if(id!==undefined){slot.classList.add('has-fruit');const btn=document.createElement('button');btn.type='button';btn.id='product-'+id;btn.className='product';btn.append(art(selectedFruit));if(stage===3&&state().op==='add'&&from==='shelf'){btn.classList.add('fixed');btn.tabIndex=-1;btn.setAttribute('aria-label','Producto inicial');btn.setAttribute('aria-disabled','true');slot.append(btn);frame.append(slot);continue}btn.setAttribute('aria-label',(from==='shelf'?'Agregar ':'Devolver ')+PRODUCTS[selectedFruit].name);btn.title=from==='shelf'?'Agregar':'Devolver';btn.addEventListener('pointerdown',e=>beginDrag(e,id,from,selectedFruit));btn.addEventListener('click',e=>{if(Date.now()-lastDrag<300)return;move(id,from,e.detail===0)});slot.append(btn)}else slot.setAttribute('aria-hidden','true');frame.append(slot)}container.append(frame)}}
+function render(){
+ if(!stage)return;const s=state();
+ document.querySelectorAll('.fruit-choice').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===selectedFruit)));
+ if(stage===2){renderPictures();renderAnswer();return}
+ makeFrames($('shelfFrames'),s.stock,'shelf');makeFrames($('basketFrames'),s.basket,'basket');$('shelfCount').textContent=s.stock.length;$('basketCount').textContent=s.basket.length;$('undo').disabled=!s.history.length;
+ const creating=stage===3,subtract=creating&&s.op==='sub',plusFrom=creating?(subtract?'basket':'reserve'):'shelf',minusFrom=subtract?'shelf':'basket';
+ $('shelfLabel').textContent=creating&&!subtract?'Inicial':'Quedan';$('basketLabel').textContent=creating?(subtract?'Retirados':'Agregados'):'Hay';$('equationLabel').textContent=subtract?'Quedan en el estante':'En total';$('addOne').disabled=!allowed(plusFrom);$('removeOne').disabled=!allowed(minusFrom);$('addLabel').textContent=subtract?'Devolver':'Agregar';$('removeLabel').textContent=subtract?'Quitar':'Devolver';
+ $('reserve').hidden=!(creating&&!subtract);
+ if(creating&&!subtract){$('reserveFruit').replaceChildren(art(selectedFruit));$('reserveFruit').disabled=s.reserve.length===0;$('reserveCount').textContent=s.reserve.length}
+ if(creating){
+  $('base').textContent=s.base;$('operator').textContent=subtract?'−':'+';$('operator').className='op'+(subtract?' subtract':'');$('difference').textContent=s.basket.length;$('total').textContent=subtract?s.stock.length:s.stock.length+s.basket.length;
+  document.querySelectorAll('#baseGrid button').forEach(el=>{const on=+el.dataset.number===s.base;el.classList.toggle('selected',on);el.setAttribute('aria-pressed',String(on))});$('pickAdd').setAttribute('aria-pressed',String(!subtract));$('pickSub').setAttribute('aria-pressed',String(subtract));
+ }
+ const all=[...s.basket,...s.stock,...(creating?s.reserve:[])];if(all.length!==MAX||new Set(all).size!==MAX)throw Error('Cantidad fuera de rango');
+}
+function showStage(n){if(n>0&&!student)return;stage=n;document.querySelectorAll('[data-stage]').forEach(btn=>{let i=+btn.dataset.stage;btn.disabled=i>0&&!student;if(i===stage)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current')});$('welcome').hidden=stage!==0;$('activities').hidden=stage===0;$('undo').hidden=$('reset').hidden=!stage||stage===2;if(stage){const titles=['','¡Hola, '+student+'!','¡Vamos a resolver!','¡Crea tu operación!'];const prompts=['','👆 Elige, toca o arrastra.','Mira, cuenta y responde.','Elige cuántos hay en el estante.'];$('stageHeading').textContent=titles[stage];$('stagePrompt').textContent=prompts[stage];$('stageIcon').textContent=['','🧺','🧮','🔢'][stage];$('taskCard').hidden=stage!==2;$('productSettings').hidden=stage===2;$('gameBoard').hidden=stage===2;$('transferControls').hidden=stage===2;$('reserve').hidden=true;$('baseCard').hidden=stage!==3;$('equationCard').hidden=stage!==3;$('answerCard').hidden=stage!==2;$('nextStage').textContent=stage===3?'🏪 Volver al inicio':'Siguiente →';clearFeedback();status('');render();$('stageHeading').focus({preventScroll:true})}if(typeof window.scrollTo==='function')window.scrollTo(0,0)}
+function beginDrag(e,id,from,type){if(drag||e.button!==0)return;drag={id,from,type,origin:e.currentTarget,pointer:e.pointerId,x:e.clientX,y:e.clientY,active:false,ghost:null};try{drag.origin.setPointerCapture(drag.pointer)}catch(_){}}
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;const d=drag;if(!d.active&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<6)return;if(!d.active){d.active=true;d.ghost=document.createElement('div');d.ghost.className='ghost';d.ghost.append(art(d.type));document.body.append(d.ghost);d.origin.classList.add('drag-origin')}if(e.cancelable)e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const target=$(destination(d.from)),hit=document.elementFromPoint(e.clientX,e.clientY);target.classList.toggle('drag-over',!!hit&&target.contains(hit)&&allowed(d.from))},{passive:false});
+function finishDrag(e,cancel=false){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;drag=null;const target=$(destination(d.from)),hit=!cancel&&document.elementFromPoint(e.clientX,e.clientY);target.classList.remove('drag-over');d.origin.classList.remove('drag-origin');if(d.ghost)d.ghost.remove();try{d.origin.releasePointerCapture(d.pointer)}catch(_){}if(d.active){lastDrag=Date.now();if(hit&&target.contains(hit))move(d.id,d.from);else if(!cancel)status('Suelta en la otra caja')}}
+document.addEventListener('pointerup',e=>finishDrag(e));document.addEventListener('pointercancel',e=>finishDrag(e,true));
+PRODUCTS.forEach((p,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='fruit-choice';btn.append(art(i));btn.setAttribute('aria-label','Elegir '+p.name);btn.title=p.name;btn.addEventListener('click',()=>{selectedFruit=i;render();status(p.icon)});$('fruitPicker').append(btn)});
+for(let n=0;n<=MAX;n++){for(const [id,fn] of [['numGrid',chooseAnswer],['baseGrid',setBase]]){const btn=document.createElement('button');btn.type='button';btn.textContent=n;btn.dataset.number=n;btn.addEventListener('click',()=>fn(n));$(id).append(btn)}}
+function enterStore(){
+ const name=$('studentName').value.trim().slice(0,35)||'visitante';
+ if(name!==student){student=name;states[1]=makeState();challengeIndex=0;states[2]=makeState(task()[0],task()[1]);states[3]=makeCreation();selectedFruit=0}
+ showStage(1);
+ speak('Hola, '+student+'. Te damos la bienvenida al almacén de los números. Elige tu producto.');
+}
+$('enterStore').addEventListener('click',enterStore);
+$('studentName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();enterStore()}});
+
+document.querySelectorAll('[data-stage]').forEach(btn=>btn.addEventListener('click',()=>showStage(+btn.dataset.stage)));
+$('backStage').addEventListener('click',()=>showStage(stage-1));$('nextStage').addEventListener('click',()=>{if(stage===3){showStage(0);$('studentName').value='';student='';showStage(0)}else showStage(stage+1)});
+function moveFirst(from){const s=state(),source=from==='shelf'?s.stock:from==='reserve'?s.reserve:s.basket;if(source?.length)move(source[0],from)}
+$('addOne').addEventListener('click',()=>moveFirst(stage===3?(state().op==='sub'?'basket':'reserve'):'shelf'));
+$('removeOne').addEventListener('click',()=>moveFirst(stage===3&&state().op==='sub'?'shelf':'basket'));
+$('reserveFruit').addEventListener('pointerdown',e=>{if(stage===3&&state().reserve.length)beginDrag(e,state().reserve[0],'reserve',selectedFruit)});
+$('reserveFruit').addEventListener('click',()=>{if(Date.now()-lastDrag>=300)moveFirst('reserve')});
+$('undo').addEventListener('click',undo);$('reset').addEventListener('click',reset);$('newTask').addEventListener('click',newTask);$('pickAdd').addEventListener('click',()=>setOp('add'));$('pickSub').addEventListener('click',()=>setOp('sub'));$('checkAnswer').addEventListener('click',check);$('explain').addEventListener('click',()=>{status('💬 Cuenta cómo encontraste tu respuesta.');speak('¿Cómo encontraste tu respuesta? Explícaselo a tu profesora o a un compañero.')});
+$('listen').addEventListener('click',()=>{if(stage===0)speak('Hola. Puedes escribir tu nombre. Toca entrar para jugar.');if(stage===1)speak('Hola, '+student+'. Elige un producto. Toca o arrastra los productos del estante a la canasta y al revés.');if(stage===2){const [a,op,b]=task();speak('¿Cuánto es '+a+' '+(op==='add'?'más':'menos')+' '+b+'? Mira los dibujos. Elige una respuesta y toca comprobar.')}if(stage===3){const s=state();speak('Elige cuántos productos hay en el estante. '+(s.op==='add'?'Agrega productos extra a la canasta.':'Quita productos del estante y ponlos en la canasta.')+' '+s.base+' '+(s.op==='add'?'más':'menos')+' '+s.basket.length+' es igual a '+(s.op==='add'?s.stock.length+s.basket.length:s.stock.length)+'.')}});
+if(!('speechSynthesis' in window))$('listen').hidden=true;
+showStage(0);
+</script>
+<!-- Fruit artwork: Noto Emoji, Copyright Google Inc. and Arjen Nienhuis. Bitmap glyphs from Noto Color Emoji, SIL Open Font License 1.1.
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: noto-emoji
+Source: https://github.com/googlefonts/noto-emoji
+Files-Excluded: fonts/*.ttf
+
+Files:     *
+Copyright: 2013-2017 Google Inc.
+           Arjen Nienhuis <a.g.nienhuis@gmail.com>
+License:   Apache-2.0
+
+Files:     fonts/*
+Copyright: 2013-2017 Google Inc.
+           Arjen Nienhuis <a.g.nienhuis@gmail.com>
+License:   SIL-1.1
+
+License:   Apache-2.0
+ Licensed under the Apache License, Version 2.0
+ https://www.apache.org/licenses/
+ .
+ On Debian systems, the complete text of the Apache License can be found in
+ /usr/share/common-licenses/Apache-2.0'.
+
+License:   SIL-1.1
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+ .
+ This license is copied below, and is also available with a FAQ at:
+ http://scripts.sil.org/OFL
+ .
+ —————————————————————————————-
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ —————————————————————————————-
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate worldwide
+ development of collaborative font projects, to support the font
+ creation efforts of academic and linguistic communities, and to provide
+ a free and open framework in which fonts may be shared and improved in
+ partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied, modified and
+ redistributed freely as long as they are not sold by themselves. The
+ fonts, including any derivative works, can be bundled, embedded,
+ redistributed and/or sold with any software provided that any reserved
+ names are not used by derivative works. The fonts and derivatives,
+ however, cannot be released under any other type of license. The
+ requirement for fonts to remain under this license does not apply to
+ any document created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files released by the Copyright
+ Holder(s) under this license and clearly marked as such. This may
+ include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such after the
+ copyright statement(s).
+ .
+ "Original Version" refers to the collection of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative made by adding to,deleting,
+ or substituting — in part or in whole — any of the components of the
+ Original Version, by changing formats or by porting the Font Software
+ to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer, technical writer
+ or other person who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of the Font Software, to use, study, copy, merge, embed, modify,
+ redistribute, and sell modified and unmodified copies of the Font
+ Software, subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components, in
+ Original or Modified Versions, may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software may be bundled,
+ redistributed and/or sold with any software, provided that each copy
+ contains the above copyright notice and this license. These can be
+ included either as stand-alone text files, human-readable headers or in
+ the appropriate machine-readable metadata fields within text or binary
+ files as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use the Reserved Font
+ Name(s) unless explicit written permission is granted by the
+ corresponding Copyright Holder. This restriction only applies to the
+ primary font name as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+ Software shall not be used to promote, endorse or advertise any
+ Modified Version, except to acknowledge the contribution(s) of the
+ Copyright Holder(s) and the Author(s) or with their explicit written
+ permission.
+ .
+ 5) The Font Software, modified or unmodified, in part or in whole, must
+ be distributed entirely under this license, and must not be distributed
+ under any other license. The requirement for fonts to remain under this
+ license does not apply to any document created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void if any of the above conditions are
+ not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+ EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+ COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+ OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+-->
+</body></html>
